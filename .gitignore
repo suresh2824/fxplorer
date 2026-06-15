@@ -12,3 +12,6 @@ env/
 # OS / editor
 .DS_Store
 *.swp
+
+# never publish the private global-rules mirror
+docs/GLOBAL_CLAUDE_RULES.md
