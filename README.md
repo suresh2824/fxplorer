@@ -10,6 +10,8 @@
 ![python](https://img.shields.io/badge/python-3.8%2B-blue)
 ![built with Textual](https://img.shields.io/badge/built%20with-Textual-7B2FF7)
 
+![fxplorer in action](docs/demo.gif)
+
 ```text
  🗂  /home/you/project
 📂 project
