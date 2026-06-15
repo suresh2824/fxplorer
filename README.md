@@ -154,6 +154,12 @@ cd fxplorer && python3 -m venv .venv && . .venv/bin/activate && pip install -e .
 fx .
 ```
 
+## A note from the author
+
+👋 This is my first open-source project. I built `fx` because I wanted it to
+exist — VS Code's file tree, in my terminal. If it's useful to you, that
+genuinely makes my day. Issues, ideas, and PRs are very welcome.
+
 ## License
 
 [MIT](LICENSE) © 2026 Suresh. Built with [Textual](https://textual.textualize.io/).
