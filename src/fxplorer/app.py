@@ -83,7 +83,7 @@ class FXTree(DirectoryTree):
         if path is not None:
             code = self._owner.git.get(str(Path(path).resolve()))
             if code:
-                color = {"M": "yellow", "A": "green", "D": "red",
+                color = {"M": "#d7af5f", "A": "green", "D": "red",
                          "??": "green", "R": "blue"}.get(code, "cyan")
                 label = label.copy()
                 label.append("  ")
@@ -96,7 +96,7 @@ class FX(App):
 
     CSS = """
     Screen { layout: vertical; }
-    #crumb { height: 1; background: $accent; color: $text;
+    #crumb { height: 1; background: #2b3a4a; color: #d7e0ea;
              padding: 0 1; text-style: bold; }
     DirectoryTree { width: 1fr; height: 1fr; }
     """

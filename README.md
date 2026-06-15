@@ -1,4 +1,6 @@
-# fx — a VS Code-style file explorer for your terminal
+# fxplorer — a VS Code-style file explorer for your terminal
+
+> Install it and run **`fx`**.
 
 > An interactive, single-column file tree that **expands folders inline** and
 > **shows every file** — the one combination that mainstream terminal file
@@ -68,20 +70,20 @@ scroll. That's exactly what `fx` does.
 ### With pipx (recommended — isolated, on your PATH)
 
 ```bash
-pipx install git+https://github.com/suresh2824/fx.git
+pipx install git+https://github.com/suresh2824/fxplorer.git
 ```
 
 ### With pip
 
 ```bash
-pip install --user git+https://github.com/suresh2824/fx.git
+pip install --user git+https://github.com/suresh2824/fxplorer.git
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/suresh2824/fx.git
-cd fx
+git clone https://github.com/suresh2824/fxplorer.git
+cd fxplorer
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e .
 ```
@@ -145,8 +147,8 @@ trick: stand on a great TUI framework instead of reimplementing a file manager.
 Issues and PRs welcome. Keep it small and dependency-light. To run locally:
 
 ```bash
-git clone https://github.com/suresh2824/fx.git
-cd fx && python3 -m venv .venv && . .venv/bin/activate && pip install -e .
+git clone https://github.com/suresh2824/fxplorer.git
+cd fxplorer && python3 -m venv .venv && . .venv/bin/activate && pip install -e .
 fx .
 ```
 

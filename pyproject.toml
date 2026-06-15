@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fx-explorer"
+name = "fxplorer"
 version = "0.1.0"
 description = "A VS Code-style inline-expand file explorer for the terminal."
 readme = "README.md"
@@ -23,12 +23,12 @@ classifiers = [
 dependencies = ["textual>=0.40"]
 
 [project.urls]
-Homepage = "https://github.com/suresh2824/fx"
-Repository = "https://github.com/suresh2824/fx"
-Issues = "https://github.com/suresh2824/fx/issues"
+Homepage = "https://github.com/suresh2824/fxplorer"
+Repository = "https://github.com/suresh2824/fxplorer"
+Issues = "https://github.com/suresh2824/fxplorer/issues"
 
 [project.scripts]
-fx = "fx.app:main"
+fx = "fxplorer.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
