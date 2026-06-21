@@ -2,7 +2,11 @@
 """fx — a VS Code-style file explorer for the terminal.
 
 Single column · inline-expand tree (folders open in place) · shows EVERYTHING
-(nothing summarised) · folders-first · git badges · opens files in your $EDITOR.
+(nothing summarised) · folders-first · git badges · opens files READ-ONLY in a pager.
+
+File viewing is VIEW-ONLY: a clicked file opens in `bat` (or `less`), never an
+editor, so a click can never drop you into an unquittable edit session. `q` always
+returns to the tree.
 """
 from __future__ import annotations
 
@@ -10,7 +14,6 @@ import argparse
 import os
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 from rich.text import Text
@@ -22,16 +25,21 @@ from textual.widgets import DirectoryTree, Footer, Static
 __version__ = "0.1.0"
 
 
-def _editor() -> str:
-    """Resolve the editor: $VISUAL / $EDITOR, else the first available fallback."""
-    for var in ("VISUAL", "EDITOR"):
-        val = os.environ.get(var)
-        if val:
-            return val
-    for cand in ("micro", "nano", "vim", "vi"):
-        if shutil.which(cand):
-            return cand
-    return "vi"
+def _viewer(path: str) -> list[str]:
+    """Build a VIEW-ONLY pager command for a file.
+
+    Prefer `bat` (syntax highlight + line numbers); fall back to `less`. Both quit
+    cleanly with `q` — there is no editor, so a click can never trap you in an
+    unquittable edit session (e.g. micro's Ctrl+Q gets swallowed by tmux/SSH flow
+    control). Paging is forced so even short files stay on screen until you press
+    `q`; otherwise the TUI repaint on resume would wipe them instantly.
+    """
+    bat = os.path.expanduser("~/.local/bin/bat")
+    if not os.path.exists(bat):
+        bat = shutil.which("bat") or ""
+    if bat:
+        return [bat, "--paging=always", "--style=numbers,changes,header", path]
+    return ["less", "-R", path]
 
 
 def git_status(start: Path) -> dict[str, str]:
@@ -126,11 +134,11 @@ class FX(App):
     def on_mount(self) -> None:
         self.dtree.focus()
 
-    # Enter/click on a file -> open in the editor (suspend the TUI, edit, return).
+    # Enter/click on a file -> view READ-ONLY in a pager (suspend the TUI, view, return).
     def on_directory_tree_file_selected(self, event: DirectoryTree.FileSelected) -> None:
         path = str(event.path)
         with self.suspend():
-            subprocess.run([_editor(), path])
+            subprocess.run(_viewer(path))
         self.dtree.reload()
 
     def action_up(self) -> None:
